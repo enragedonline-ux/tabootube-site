@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { PILLAR } from "@/lib/pillar";
 import { POSTS } from "@/lib/posts";
+import { AdsterraBanner160x300, AdsterraBanner160x600 } from "@/components/Adsterra";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -162,6 +163,8 @@ export default async function Home() {
           ))}
         </ul>
       </section>
+      <AdsterraBanner160x300 />
+      <AdsterraBanner160x600 />
     </>
   );
 }

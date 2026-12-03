@@ -3,6 +3,7 @@ import { Inter, Lilita_One } from "next/font/google";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SiteChrome from "@/components/SiteChrome";
 import PopupBanner from "@/components/PopupBanner";
+import { AdsterraSocialBar, AdsterraPopunder } from "@/components/Adsterra";
 import "./globals.css";
 
 const inter = Inter({
@@ -84,6 +85,8 @@ export default function RootLayout({
         />
         <SiteChrome>{children}</SiteChrome>
         <PopupBanner />
+        <AdsterraSocialBar />
+        <AdsterraPopunder />
       </body>
     </html>
   );

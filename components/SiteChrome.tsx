@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AdsterraBanner728, AdsterraBanner320, AdsterraBanner300, AdsterraBanner468, AdsterraNative } from "@/components/Adsterra";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -79,10 +80,15 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
+      <AdsterraBanner728 />
       <main className="wrap" id="top">
         {children}
       </main>
+      <AdsterraBanner320 />
+      <AdsterraBanner300 />
+      <AdsterraNative />
       <footer className="footer">
+        <AdsterraBanner468 />
         <div className="footer-inner">
           <nav className="footer-nav" aria-label="Footer navigation">
             {FOOTER_LINKS.map((n) => (

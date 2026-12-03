@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SMARTLINK_URL } from "./Adsterra";
 
 const STORAGE_KEY = "tt-popup-dismissed";
 
@@ -26,6 +27,15 @@ export default function PopupBanner() {
       // ignore
     }
     setOpen(false);
+    window.dispatchEvent(new Event("tt-popup-dismissed"));
+  };
+
+  // Close (X) opens the Adsterra Smartlink in a new tab; the backdrop
+  // click stays a plain close. The popunder loads only after dismissal
+  // (see AdsterraPopunder), so this click opens only the Smartlink tab.
+  const closeWithSmartlink = () => {
+    close();
+    window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -37,7 +47,7 @@ export default function PopupBanner() {
       aria-label="TabooTube 2027 guide"
     >
       <div className="popup-box" onClick={(e) => e.stopPropagation()}>
-        <button className="popup-close" onClick={close} aria-label="Close">
+        <button className="popup-close" onClick={closeWithSmartlink} aria-label="Close">
           ×
         </button>
         <h2 className="popup-title">TabooTube in 2027: What&rsquo;s New?</h2>
